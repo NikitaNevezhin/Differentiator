@@ -2,17 +2,6 @@
 
 #include "../common/op_table.h"
 
-// --------------------------------
-//        HELPER FUNCTIONS
-// --------------------------------
-
-static double       CalcOp              (OpType op_type, double a, double b);
-
-
-static double CalcOp(OpType op_type, double a, double b)
-{
-    return OP_TABLE[op_type].calc_func(a, b);
-}
 
 double CalcTree(Node* root, const double* var_values)
 {
@@ -32,19 +21,15 @@ double CalcTree(Node* root, const double* var_values)
 
         case OP:
         {
-            int args = OP_TABLE[root->val.op_type].arg_amount;
+            OpType op = root->val.op_type;
+            int args = OP_TABLE[op].arg_amount;
 
             if (args == 2)
-            {
-                return CalcOp(root->val.op_type, 
-                           CalcTree(root->left, var_values), CalcTree(root->right, var_values));
-            }
+                return OP_TABLE[op].calc_func.binary(CalcTree(root->left,  var_values), 
+                                                     CalcTree(root->right, var_values));
 
-            else  // sin, cos, tg... do not have second arg -> replace it with NAN
-            {
-                return CalcOp(root->val.op_type, 
-                            CalcTree(root->left, var_values), NAN);  
-            }
+            else  // sin, cos, tg... do not have second arg
+                return OP_TABLE[op].calc_func.unary(CalcTree(root->left, var_values));  
         }
 
         default: break;

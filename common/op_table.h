@@ -4,11 +4,19 @@
 
 #include "../tree/tree.h"
 
-typedef double (*CalcFunc)(double, double);
+typedef double (*UnaryCalcFunc)(double);
+
+typedef double (*BinaryCalcFunc)(double, double);
 
 typedef Node*  (*DiffFunc)(const Node*, VarIdx);
 
 typedef int    (*TexDumpFunc)(FILE*, Node*);
+
+union CalcFunc
+{
+    UnaryCalcFunc  unary;
+    BinaryCalcFunc binary;
+};
 
 struct OpInfo
 {

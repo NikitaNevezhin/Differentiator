@@ -14,6 +14,7 @@ int main(void)
 
     Tree test_tree = {};
     ParseTree(&test_tree, "data/math_expr.txt");
+    printf("%lg\n", CalcTree(test_tree.root, var_values));
     // PRINT_GREEN("Test Tree parsed successfully.\n");
     TREE_GRAPH_DUMP(&test_tree, "dump/tree_dump.html");
     // PRINT_GREEN("Test tree created successfully.\n");

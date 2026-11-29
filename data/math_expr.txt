@@ -1,1 +1,1 @@
-sinh(2 * x) - 2 * sinh(x) * cosh(x)
+tan(tan(x))
