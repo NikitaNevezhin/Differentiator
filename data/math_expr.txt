@@ -1,1 +1,1 @@
-sinh(x)
+ln(ln(ln(ln(x))))

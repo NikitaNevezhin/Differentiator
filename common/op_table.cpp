@@ -24,21 +24,20 @@
 
 const OpInfo OP_TABLE[TOTAL_OPS] =
 {   
-    {   ADD,      "+",    "ADD",        "+", 2,         {.binary = CalcAdd},    DiffAdd,      TexDumpAdd},              // USER!!!!!!!!!!!
-    {   SUB,      "-",    "SUB",        "-", 2,         {.binary = CalcSub},    DiffSub,      TexDumpSub},              // DONT CHANGE THE ORDER!!!!!
-    {   MUL,      "*",    "MUL",   "\\cdot", 2,         {.binary = CalcMul},    DiffMul,      TexDumpMul},              // GET THE FUCK OUT!!!!!!!!!!
-    {   DIV,      "/",    "DIV",   "\\frac", 2,         {.binary = CalcDiv},    DiffDiv,      TexDumpDiv},              // please
-    {   POW,      "^",    "POW",        "^", 2,         {.binary =     pow},    DiffPow,      TexDumpPow},
-    {   SIN,    "sin",    "SIN",    "\\sin", 1,         {.unary  =     sin},    DiffSin,    TexDumpUnary},
-    {   COS,    "cos",    "COS",    "\\cos", 1,         {.unary  =     cos},    DiffCos,    TexDumpUnary},
-    {   TAN,    "tan",    "TAN",    "\\tan", 1,         {.unary  =     tan},    DiffTan,    TexDumpUnary},
-    {   COT,    "cot",    "COT",    "\\cot", 1,         {.unary  = CalcCot},    DiffCot,    TexDumpUnary},
-    {    LN,     "ln",     "LN",     "\\ln", 1,         {.unary  =     log},     DiffLn,    TexDumpUnary},
-    {ARCSIN, "arcsin", "ARCSIN", "\\arcsin", 1,         {.unary  =    asin}, DiffArcsin,    TexDumpUnary},
-    {ARCCOS, "arccos", "ARCCOS", "\\arccos", 1,         {.unary  =    acos}, DiffArccos,    TexDumpUnary},
-    {ARCTAN, "arctan", "ARCTAN", "\\arctan", 1,         {.unary  =    atan}, DiffArctan,    TexDumpUnary},
-    {  SINH,   "sinh",   "SINH",   "\\sinh", 1,         {.unary  =    sinh},   DiffSinh,    TexDumpUnary},
-    {  COSH,   "cosh",   "COSH",   "\\cosh", 1,         {.unary  =    cosh},   DiffCosh,    TexDumpUnary},
-    {  TANH,   "tanh",   "TANH",   "\\tanh", 1,         {.unary  =    tanh},   DiffTanh,    TexDumpUnary}
-
+    {   ADD,      "+",    "ADD",        "+", 2,   ADD_PRIOR,         {.binary = CalcAdd},    DiffAdd,      TexDumpAdd},              // USER!!!!!!!!!!!
+    {   SUB,      "-",    "SUB",        "-", 2,   ADD_PRIOR,         {.binary = CalcSub},    DiffSub,      TexDumpSub},              // DONT CHANGE THE ORDER!!!!!
+    {   MUL,      "*",    "MUL",   "\\cdot", 2,   MUL_PRIOR,         {.binary = CalcMul},    DiffMul,      TexDumpMul},              // GET THE FUCK OUT!!!!!!!!!!
+    {   DIV,      "/",    "DIV",   "\\frac", 2,   MUL_PRIOR,         {.binary = CalcDiv},    DiffDiv,      TexDumpDiv},              // please
+    {   POW,      "^",    "POW",        "^", 2,   POW_PRIOR,         {.binary =     pow},    DiffPow,      TexDumpPow},
+    {   SIN,    "sin",    "SIN",    "\\sin", 1, UNARY_PRIOR,         {.unary  =     sin},    DiffSin,    TexDumpUnary},
+    {   COS,    "cos",    "COS",    "\\cos", 1, UNARY_PRIOR,         {.unary  =     cos},    DiffCos,    TexDumpUnary},
+    {   TAN,    "tan",    "TAN",    "\\tan", 1, UNARY_PRIOR,         {.unary  =     tan},    DiffTan,    TexDumpUnary},
+    {   COT,    "cot",    "COT",    "\\cot", 1, UNARY_PRIOR,         {.unary  = CalcCot},    DiffCot,    TexDumpUnary},
+    {    LN,     "ln",     "LN",     "\\ln", 1, UNARY_PRIOR,         {.unary  =     log},     DiffLn,    TexDumpUnary},
+    {ARCSIN, "arcsin", "ARCSIN", "\\arcsin", 1, UNARY_PRIOR,         {.unary  =    asin}, DiffArcsin,    TexDumpUnary},
+    {ARCCOS, "arccos", "ARCCOS", "\\arccos", 1, UNARY_PRIOR,         {.unary  =    acos}, DiffArccos,    TexDumpUnary},
+    {ARCTAN, "arctan", "ARCTAN", "\\arctan", 1, UNARY_PRIOR,         {.unary  =    atan}, DiffArctan,    TexDumpUnary},
+    {  SINH,   "sinh",   "SINH",   "\\sinh", 1, UNARY_PRIOR,         {.unary  =    sinh},   DiffSinh,    TexDumpUnary},
+    {  COSH,   "cosh",   "COSH",   "\\cosh", 1, UNARY_PRIOR,         {.unary  =    cosh},   DiffCosh,    TexDumpUnary},
+    {  TANH,   "tanh",   "TANH",   "\\tanh", 1, UNARY_PRIOR,         {.unary  =    tanh},   DiffTanh,    TexDumpUnary}
 };
