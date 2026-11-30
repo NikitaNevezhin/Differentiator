@@ -40,5 +40,6 @@ const OpInfo OP_TABLE[TOTAL_OPS] =
     {  SINH,   "sinh",   "SINH",   "\\sinh", 1, UNARY_PRIOR,         {.unary  =    sinh},   DiffSinh,    TexDumpUnary},
     {  COSH,   "cosh",   "COSH",   "\\cosh", 1, UNARY_PRIOR,         {.unary  =    cosh},   DiffCosh,    TexDumpUnary},
     {  TANH,   "tanh",   "TANH",   "\\tanh", 1, UNARY_PRIOR,         {.unary  =    tanh},   DiffTanh,    TexDumpUnary},
-    {   EXP,    "exp",    "EXP",    "\\exp", 1, UNARY_PRIOR,         {.unary  =     exp},    DiffExp,    TexDumpUnary}
+    {   EXP,    "exp",    "EXP",    "\\exp", 1, UNARY_PRIOR,         {.unary  =     exp},    DiffExp,    TexDumpUnary},
+    {  SQRT,   "sqrt",   "SQRT",   "\\sqrt", 1, UNARY_PRIOR,         {.unary  =    sqrt},   DiffSqrt,    TexDumpUnary}
 };

@@ -42,4 +42,6 @@ Node*    DiffTanh       (const Node* node, VarIdx diff_var);
 
 Node*    DiffExp        (const Node* node, VarIdx diff_var); // (e^x)' = e^x - no const for node, using itself
 
+Node*    DiffSqrt       (const Node* node, VarIdx diff_var);
+
 #endif

@@ -147,9 +147,12 @@ int TexDumpUnary(FILE* tex_file, Node* node)
     assert(tex_file);
     assert(node);
 
-    fprintf(tex_file, "%s\\left(", OP_TABLE[node->val.op_type].tex_name);
+    fprintf(tex_file, "%s", OP_TABLE[node->val.op_type].tex_name);
+    if (node->val.op_type != SQRT) fprintf(tex_file, "\\left(");
+    else fprintf(tex_file, "{");
     TexDumpSubtree(tex_file, node->left, NO_PARENS_PRIOR, false); // false - unary op
-    fprintf(tex_file, "\\right)");
+    if (node->val.op_type != SQRT) fprintf(tex_file, "\\right)");
+    else fprintf(tex_file, "}");
 
     return 0;
 }
