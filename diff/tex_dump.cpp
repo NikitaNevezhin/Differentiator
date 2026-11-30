@@ -76,9 +76,12 @@ int TexDumpStart(const char* tex_filename)
     }
 
     fprintf(tex_file, "\\documentclass[a4paper, 12pt]{article}\n");
+    fprintf(tex_file, "\\title{Differentiator Tex Dump}\n");
+    fprintf(tex_file, "\\author{Created and distributed by Nevezhin Labs}\n");
     fprintf(tex_file, "\\usepackage{graphicx}\n\n");
 
     fprintf(tex_file, "\\begin{document}\n\n");
+    fprintf(tex_file, "\\maketitle\n");
 
     fclose(tex_file);
 
