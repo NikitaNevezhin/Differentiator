@@ -229,21 +229,15 @@ static Node* RemoveNeutralElements(Node* node, bool* is_changed)
 
 int SimplifyTree(Tree* tree)
 {
-    PRINT_GREEN("Starting in %s\n", __func__);
     assert(tree);
-    if (tree->root == NULL) return 0;
 
-    PRINT_GREEN("Successful execution before while in %s\n", __func__);
+    if (tree->root == NULL) return 0;
     bool is_changed = true;
     while (is_changed)
     {
         is_changed = false;
-        PRINT_GREEN("Before executing FoldConstants\n");
         tree->root = FoldConstants(tree->root, &is_changed);
-        PRINT_GREEN("FoldConstants executed successfully\n");
         tree->root = RemoveNeutralElements(tree->root, &is_changed);
-        PRINT_GREEN("RemoveNeutralElements executed successfully\n");
-
     }
 
     if (tree->root != NULL)
