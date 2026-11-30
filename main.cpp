@@ -9,10 +9,10 @@ const char* EXPR_FILENAME = "data/math_expr.txt";
 
 int main(void)
 {
-    double var_values[TOTAL_VARS] = {};
-    var_values[VAR_X] = 0;
-    var_values[VAR_Y] = 3;
-    var_values[VAR_Z] = 5;
+    // double var_values[TOTAL_VARS] = {};
+    // var_values[VAR_X] = 0;
+    // var_values[VAR_Y] = 3;
+    // var_values[VAR_Z] = 5;
 
     TexDumpStart(TEX_FILENAME);
 
@@ -37,12 +37,26 @@ int main(void)
 
     SimplifyTree(&diff_tree);
     TexDumpSection(
-        TEX_FILENAME, "Simplifying", 
+        TEX_FILENAME, 
+        "Simplifying", 
         "After basic arithmetic transformations, the derivative:",
         "f'(x)", &diff_tree
     );
 
-    TexDumpFinish("dump/tex_dump.tex");
+    TexDumpPlot(
+        TEX_FILENAME, 
+        "Original function graph", "f(x)", "blue",
+        &test_tree, -10, 10, 0.1
+    );
+
+    TexDumpPlot(
+        TEX_FILENAME, 
+        "Derivative graph", "f'(x)", "red",
+        &diff_tree, -10, 10, 0.1
+    );
+
+
+    TexDumpFinish(TEX_FILENAME);
 
     TreeDestroy(&test_tree);
     TreeDestroy(&diff_tree);

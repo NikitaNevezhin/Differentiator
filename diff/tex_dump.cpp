@@ -1,5 +1,6 @@
 #include "tex_dump.h"
 #include "../common/op_table.h"
+#include "calc.h"
 
 int TexDumpNode(FILE* tex_file, Node* node)
 {
@@ -75,10 +76,20 @@ int TexDumpStart(const char* tex_filename)
         return 1;
     }
 
-    fprintf(tex_file, "\\documentclass[a4paper, 12pt]{article}\n");
-    fprintf(tex_file, "\\title{Differentiator Tex Dump}\n");
-    fprintf(tex_file, "\\author{Created and distributed by Nevezhin Labs}\n");
-    fprintf(tex_file, "\\usepackage{graphicx}\n\n");
+    fprintf(
+        tex_file,
+        "\\documentclass[a4paper, 12pt]{article}\n"
+        "\\usepackage{amsmath, amssymb}"
+        "\\usepackage{pgfplots}"
+        "\\usepackage{graphicx}\n\n"
+        "\\pgfplotsset{compat=1.18}"
+    );
+
+    fprintf(
+        tex_file, 
+        "\\title{Differentiator Tex Dump}\n"
+        "\\author{Created and distributed by Nevezhin Labs}\n"
+    );
 
     fprintf(tex_file, "\\begin{document}\n\n");
     fprintf(tex_file, "\\maketitle\n");
@@ -134,6 +145,70 @@ int TexDumpSection(const char* tex_filename, const char* section_name, const cha
     TexDumpNode(tex_file, tree->root);
 
     fprintf(tex_file, "\n\\]\n\n");
+
+    fclose(tex_file);
+
+    return 0;
+}
+
+int TexDumpPlot(const char* tex_filename, const char* title, const char* function, const char* color,
+                Tree* tree, double x_min, double x_max, double step)
+{
+    assert(tex_filename);
+    assert(title);
+    assert(function);
+    assert(color);
+    assert(tree);
+
+    double var_values[TOTAL_VARS] = {};
+
+    FILE* tex_file = fopen(tex_filename, "a");
+
+    if (tex_file == NULL)
+    {
+        PRINT_RED("Failed to open file in %s\n", __func__);
+        return 1;
+    }
+
+    fprintf(tex_file, "\\subsection*{%s}\n", title);
+    fprintf(
+        tex_file, 
+        "\\begin{center}\n"
+        "\\begin{tikzpicture}\n"
+        "\\begin{axis}[\n"
+        "    width=14cm, height=8cm,\n"
+        "    axis lines = middle,\n"
+        "    xlabel = {$x$}, ylabel = {$y$},\n"
+        "    grid = major,\n"
+        "    legend pos = north west\n"
+        "]\n"
+    );
+
+    // drawing f(x)
+    fprintf(tex_file, "\\addplot[color=%s, thick, smooth] coordinates {\n", color);
+
+    var_values[VAR_X] = x_min;
+    while (var_values[VAR_X] <= x_max)
+    {
+        double f = CalcTree(tree->root, var_values);
+        
+        if (isfinite(f) && fabs(f) < 100)
+            fprintf(tex_file, "    (%.4f, %.4f)\n", var_values[VAR_X], f);
+
+        else
+            fprintf(tex_file, "    (%.4f, nan)\n", var_values[VAR_X]);
+
+        var_values[VAR_X] += step;
+    }
+
+    fprintf(tex_file, "};\n\\addlegendentry{$%s$}\n", function);
+
+    fprintf(
+        tex_file, 
+        "\\end{axis}\n"
+        "\\end{tikzpicture}\n"
+        "\\end{center}\n\n"
+    );
 
     fclose(tex_file);
 
