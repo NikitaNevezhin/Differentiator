@@ -30,19 +30,29 @@ Node* DiffDiv(const Node* node, VarIdx diff_var)
 Node* DiffPow(const Node* node, VarIdx diff_var)
 {
     assert(node);
-    if (ContainsDiffVar(node->right, diff_var))
+
+    bool base_contains_var = ContainsDiffVar(node->left, diff_var);
+    bool exponent_contains_var = ContainsDiffVar(node->right, diff_var);
+
+    if (!base_contains_var && !exponent_contains_var) // it is a num like 2^2
     {
-        PRINT_RED("Exponent functions diff is still in process!\n");
-        return NULL;
+        return _NUM(0); 
     }
 
-    if (ContainsDiffVar(node->left, diff_var))
+    else if (!base_contains_var && exponent_contains_var) // it is smth like 2^x
     {
-        // diff(f^c) = diff(f) * f ^ (c - 1)
+        return _MUL(_DL, _MUL(_LN(node->left), _CR));
+    }
+
+    else if (base_contains_var && !exponent_contains_var) // e.g. x^3
+    {
         return _MUL(_DL, _MUL(_CR, _POW(_CL, _SUB(_CR, _NUM(1)))));
     }
 
-    return _NUM(0); // const ^ const
+    else
+    {   
+        return _MUL(_POW(_CL, _CR), _ADD(_MUL(_DR, _LN(_CL)), _MUL(_CR, _MUL(_DL, _DIV(_NUM(1), _CL)))));
+    }
 }
 
 Node* DiffSin(const Node* node, VarIdx diff_var)

@@ -26,6 +26,8 @@
 #define     _COSH(left)         NewNode(OP, (NodeVal){.op_type = COSH}, left, NULL)
 #define     _TANH(left)         NewNode(OP, (NodeVal){.op_type = TANH}, left, NULL)
 
+#define     _LN(left)           NewNode(OP,   (NodeVal){.op_type = LN}, left, NULL)
+
 
 #define     _SQRT(left)         _POW(CopySubtree(left), _NUM(0.5))
 
