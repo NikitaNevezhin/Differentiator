@@ -148,7 +148,7 @@ int TexDumpUnary(FILE* tex_file, Node* node)
     assert(node);
 
     fprintf(tex_file, "%s\\left(", OP_TABLE[node->val.op_type].tex_name);
-    TexDumpSubtree(tex_file, node->left, UNARY_PRIOR, false); // false - unary op
+    TexDumpSubtree(tex_file, node->left, NO_PARENS_PRIOR, false); // false - unary op
     fprintf(tex_file, "\\right)");
 
     return 0;
