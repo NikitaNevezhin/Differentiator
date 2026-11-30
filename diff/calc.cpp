@@ -2,7 +2,6 @@
 
 #include "../common/op_table.h"
 
-
 double CalcTree(Node* root, const double* var_values)
 {
     assert(root);

@@ -121,3 +121,9 @@ Node* DiffTanh(const Node* node, VarIdx diff_var)
     assert(node);
     return _MUL(_DL, _DIV(_NUM(1), _POW(_COSH(_CL), _NUM(2)))); // (tanh(f))' = 1 / ((cosh(f)) ^ 2) * f'
 }
+
+Node* DiffExp(const Node* node, VarIdx diff_var)
+{
+    assert(node);
+    return _MUL(_DL, CopySubtree(node));
+}

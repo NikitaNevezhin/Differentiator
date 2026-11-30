@@ -20,7 +20,7 @@
 #define VAL_MAX_SIZE 256       // still no idea what to choose
 
 #define TOTAL_NODE_TYPES 3
-#define TOTAL_OPS 16
+#define TOTAL_OPS 17
 #define TOTAL_VARS 3
 
 #define TREE_GRAPH_DUMP(tree, html_filename) TreeGraphDump(tree, html_filename, __FILE__, __LINE__, __func__);
@@ -54,6 +54,7 @@ enum OpType
     SINH,
     COSH,
     TANH,
+    EXP,
     OP_NONE
 };
 
@@ -135,7 +136,7 @@ int          TreeDestroy         (Tree* tree);
 
 bool         IsLeaf              (Node* node);
 
-Node*        CopySubtree         (Node* root);
+Node*        CopySubtree         (const Node* root);
 
 void         PrintTree           (Node* root);
     

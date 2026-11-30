@@ -67,7 +67,7 @@ bool IsLeaf(Node* node)
     return (node->left == NULL && node->right == NULL);
 }
 
-Node* CopySubtree(Node* node)
+Node* CopySubtree(const Node* node)
 {
     if (node == NULL) return NULL;
 

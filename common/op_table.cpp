@@ -39,5 +39,6 @@ const OpInfo OP_TABLE[TOTAL_OPS] =
     {ARCTAN, "arctan", "ARCTAN", "\\arctan", 1, UNARY_PRIOR,         {.unary  =    atan}, DiffArctan,    TexDumpUnary},
     {  SINH,   "sinh",   "SINH",   "\\sinh", 1, UNARY_PRIOR,         {.unary  =    sinh},   DiffSinh,    TexDumpUnary},
     {  COSH,   "cosh",   "COSH",   "\\cosh", 1, UNARY_PRIOR,         {.unary  =    cosh},   DiffCosh,    TexDumpUnary},
-    {  TANH,   "tanh",   "TANH",   "\\tanh", 1, UNARY_PRIOR,         {.unary  =    tanh},   DiffTanh,    TexDumpUnary}
+    {  TANH,   "tanh",   "TANH",   "\\tanh", 1, UNARY_PRIOR,         {.unary  =    tanh},   DiffTanh,    TexDumpUnary},
+    {   EXP,    "exp",    "EXP",    "\\exp", 1, UNARY_PRIOR,         {.unary  =     exp},    DiffExp,    TexDumpUnary}
 };

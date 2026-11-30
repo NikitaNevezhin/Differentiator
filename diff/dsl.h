@@ -27,7 +27,7 @@
 #define     _TANH(left)         NewNode(OP, (NodeVal){.op_type = TANH}, left, NULL)
 
 #define     _LN(left)           NewNode(OP,   (NodeVal){.op_type = LN}, left, NULL)
-
+#define     _EXP(left)          NewNode(OP,  (NodeVal){.op_type = EXP}, left, NULL)
 
 #define     _SQRT(left)         _POW(CopySubtree(left), _NUM(0.5))
 
@@ -37,8 +37,8 @@
 #define     _CL                 CopySubtree(node->left)
 #define     _CR                 CopySubtree(node->right)
 
-#define     _LEFT_0             (node->left->node_type == NUM && IsFloatEqual(node->left->val.num_val, 0))
-#define     _LEFT_1             (node->left->node_type == NUM && IsFloatEqual(node->left->val.num_val, 1))
+#define     _LEFT_0             (node->left->node_type ==  NUM &&  IsFloatEqual(node->left->val.num_val, 0))
+#define     _LEFT_1             (node->left->node_type ==  NUM &&  IsFloatEqual(node->left->val.num_val, 1))
 #define     _RIGHT_0            (node->right->node_type == NUM && IsFloatEqual(node->right->val.num_val, 0))
 #define     _RIGHT_1            (node->right->node_type == NUM && IsFloatEqual(node->right->val.num_val, 1))
 
