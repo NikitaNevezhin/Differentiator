@@ -44,6 +44,29 @@ int TreeTexDump(Tree* tree, const char* tex_filename)
     assert(tree);
     assert(tex_filename);
 
+    FILE* tex_file = fopen(tex_filename, "a");
+
+    if (tex_file == NULL)
+    {
+        PRINT_RED("Failed to open file in %s\n", __func__);
+        return 1;
+    }
+
+    fprintf(tex_file, "$");
+    TexDumpNode(tex_file, tree->root);
+    fprintf(tex_file, "$");
+
+    fprintf(tex_file, "\n\n");
+    
+    fclose(tex_file);
+
+    return 0;
+}
+
+int TexDumpStart(const char* tex_filename)
+{
+    assert(tex_filename);
+
     FILE* tex_file = fopen(tex_filename, "w");
 
     if (tex_file == NULL)
@@ -57,16 +80,59 @@ int TreeTexDump(Tree* tree, const char* tex_filename)
 
     fprintf(tex_file, "\\begin{document}\n\n");
 
-    fprintf(tex_file, "$");
-    TexDumpNode(tex_file, tree->root);
-    fprintf(tex_file, "$");
+    fclose(tex_file);
 
-    fprintf(tex_file, "\n\n");
+    return 0;
+}
+
+int TexDumpFinish(const char* tex_filename)
+{
+    assert(tex_filename);
+
+    FILE* tex_file = fopen(tex_filename, "a");
+
+    if (tex_file == NULL)
+    {
+        PRINT_RED("Failed to open file in %s\n", __func__);
+        return 1;
+    }
+
     fprintf(tex_file, "\\end{document}\n");
 
     fclose(tex_file);
 
     system("pdflatex -interaction=nonstopmode -output-directory=dump dump/tex_dump.tex > nul");
+
+    return 0;
+}
+
+int TexDumpSection(const char* tex_filename, const char* section_name, const char* comment,
+                   const char* function, Tree* tree)
+{
+    assert(tex_filename);
+    assert(section_name);
+    assert(comment);
+    assert(function);
+    assert(tree);
+
+    FILE* tex_file = fopen(tex_filename, "a");
+
+    if (tex_file == NULL)
+    {
+        PRINT_RED("Failed to open file in %s\n", __func__);
+        return 1;
+    }
+
+    fprintf(tex_file, "\\section*{%s}\n", section_name);
+    fprintf(tex_file, "%s\n", comment);
+    fprintf(tex_file, "\\[");
+    fprintf(tex_file, "%s = ", function);
+
+    TexDumpNode(tex_file, tree->root);
+
+    fprintf(tex_file, "\n\\]\n\n");
+
+    fclose(tex_file);
 
     return 0;
 }

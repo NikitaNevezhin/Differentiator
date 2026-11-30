@@ -1,1 +1,1 @@
-ln(ln(ln(ln(x))))
+tan(x^2 + 2*x + 3)

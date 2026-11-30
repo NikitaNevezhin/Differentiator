@@ -8,4 +8,11 @@ int         TexDumpNode         (FILE* tex_file, Node* node);
 
 int         TreeTexDump         (Tree* tree, const char* tex_filename);
 
+int         TexDumpStart        (const char* tex_filename);
+
+int         TexDumpFinish       (const char* tex_filename);
+
+int         TexDumpSection      (const char* tex_filename, const char* section_name, const char* comment,
+                                 const char* function, Tree* tree);
+
 #endif
