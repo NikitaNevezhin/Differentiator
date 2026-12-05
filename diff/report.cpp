@@ -1,0 +1,62 @@
+#include "report.h"
+
+#include <assert.h>
+#include "expr_parser.h"
+#include "simplifier.h"
+#include "tex_dump.h"
+
+
+int RunDifferentiatorAnalysis(const char* expr_filename, const char* tex_filename)
+{
+    assert(expr_filename);
+    assert(tex_filename);
+
+    TexDumpStart(tex_filename);
+
+    Tree test_tree = {};
+    ParseTree(&test_tree, expr_filename);
+
+    TexDumpSection(
+        tex_filename, "Given function", 
+        "Let's take a look at the following expression:",
+        "f(x)", &test_tree
+    );
+
+    Tree diff_tree = {};
+    TreeInit(&diff_tree);
+
+    diff_tree.root = Diff(test_tree.root, VAR_X);
+    TexDumpSection(
+        tex_filename, "Differentiating analysis", 
+        "Obviously, the first derivative of the given expression:",
+        "f'(x)", &diff_tree
+    );
+
+    SimplifyTree(&diff_tree);
+    TexDumpSection(
+        tex_filename, 
+        "Simplifying", 
+        "After basic arithmetic transformations, the derivative:",
+        "f'(x)", &diff_tree
+    );
+
+    TexDumpPlot(
+        tex_filename, 
+        "Original function graph", "f(x)", "blue",
+        &test_tree, -10, 10, 0.1
+    );
+
+    TexDumpPlot(
+        tex_filename, 
+        "Derivative graph", "f'(x)", "red",
+        &diff_tree, -10, 10, 0.1
+    );
+
+
+    TexDumpFinish(tex_filename);
+
+    TreeDestroy(&test_tree);
+    TreeDestroy(&diff_tree);
+
+    return 0;
+}

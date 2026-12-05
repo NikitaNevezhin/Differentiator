@@ -53,9 +53,10 @@ int TreeTexDump(Tree* tree, const char* tex_filename)
         return 1;
     }
 
-    fprintf(tex_file, "$");
+    fprintf(tex_file, "\\begin{dmath*}\n");
+    fprintf(tex_file, "I WAS INSERTED!\n");
     TexDumpNode(tex_file, tree->root);
-    fprintf(tex_file, "$");
+    fprintf(tex_file, "\\end{dmath*}\n");
 
     fprintf(tex_file, "\n\n");
     
@@ -79,10 +80,11 @@ int TexDumpStart(const char* tex_filename)
     fprintf(
         tex_file,
         "\\documentclass[a4paper, 12pt]{article}\n"
-        "\\usepackage{amsmath, amssymb}"
-        "\\usepackage{pgfplots}"
+        "\\usepackage{amsmath, amssymb}\n"
+        "\\usepackage{pgfplots}\n"
         "\\usepackage{graphicx}\n\n"
-        "\\pgfplotsset{compat=1.18}"
+        "\\usepackage{breqn}\n"
+        "\\pgfplotsset{compat=1.18}\n"
     );
 
     fprintf(
@@ -139,12 +141,12 @@ int TexDumpSection(const char* tex_filename, const char* section_name, const cha
 
     fprintf(tex_file, "\\section*{%s}\n", section_name);
     fprintf(tex_file, "%s\n", comment);
-    fprintf(tex_file, "\\[");
+    fprintf(tex_file, "\\begin{dmath*}\n");
     fprintf(tex_file, "%s = ", function);
 
     TexDumpNode(tex_file, tree->root);
 
-    fprintf(tex_file, "\n\\]\n\n");
+    fprintf(tex_file, "\n\\end{dmath*}\n\n");
 
     fclose(tex_file);
 
