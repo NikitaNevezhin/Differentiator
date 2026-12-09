@@ -16,7 +16,8 @@ CFLAGS = -Wall -Wextra -Weffc++ -Wcast-align -Wcast-qual -Wctor-dtor-privacy -We
 SOURCES = main.cpp \
 		  utils/StringTools.cpp utils/FloatTools.cpp utils/FileTools.cpp \
 		  tree/tree_general.cpp tree/tree_graph_dump.cpp \
-		  diff/diff.cpp diff/expr_parser.cpp diff/tex_dump.cpp diff/calc.cpp diff/lexer.cpp diff/simplifier.cpp diff/report.cpp \
+		  diff/diff.cpp diff/expr_parser.cpp diff/tex_dump.cpp diff/calc.cpp diff/lexer.cpp \
+		  diff/simplifier.cpp diff/report.cpp diff/taylor.cpp \
 		  common/op_calc.cpp common/op_diff.cpp common/op_tex.cpp common/op_table.cpp
 
 OBJECTS = $(addprefix build/, $(SOURCES:.cpp=.o))  # literally - split SOURCES into words and then replace every .cpp suffix with .o suffix

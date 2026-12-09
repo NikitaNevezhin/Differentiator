@@ -4,6 +4,7 @@
 #include "expr_parser.h"
 #include "simplifier.h"
 #include "tex_dump.h"
+#include "taylor.h"
 
 
 int RunDifferentiatorAnalysis(const char* expr_filename, const char* tex_filename)
@@ -21,6 +22,19 @@ int RunDifferentiatorAnalysis(const char* expr_filename, const char* tex_filenam
         "Let's take a look at the following expression:",
         "f(x)", &test_tree
     );
+
+    // ------------ TAYLOR TESTING ---------------
+
+    double var_values[3] = {};
+    var_values[VAR_X] = 0;
+
+    Tree* taylor_tree = BuildTaylorSeries(test_tree.root, VAR_X, var_values, 5);
+    SimplifyTree(taylor_tree);
+    TREE_GRAPH_DUMP(taylor_tree, "taylor_dump.html");
+    TreeDestroy(taylor_tree);
+    free(taylor_tree);
+
+    // -------------------------------------------
 
     Tree diff_tree = {};
     TreeInit(&diff_tree);
