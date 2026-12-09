@@ -20,19 +20,29 @@ int RunDifferentiatorAnalysis(const char* expr_filename, const char* tex_filenam
     TexDumpSection(
         tex_filename, "Given function", 
         "Let's take a look at the following expression:",
-        "f(x)", &test_tree
+        "f(x)", &test_tree, ""
     );
 
     // ------------ TAYLOR TESTING ---------------
 
     double var_values[3] = {};
-    var_values[VAR_X] = 0;
+    var_values[VAR_X] = 1;
 
     Tree* taylor_tree = BuildTaylorSeries(test_tree.root, VAR_X, var_values, 5);
     SimplifyTree(taylor_tree);
-    TREE_GRAPH_DUMP(taylor_tree, "taylor_dump.html");
+
+    char* little_o = CreateLittleO(VAR_X, var_values, 5);
+
+    TexDumpSection(
+        tex_filename, "Taylor Series analysis", 
+        "One can easily verify that",
+        "f(x)", taylor_tree, little_o
+    );
+    
+
     TreeDestroy(taylor_tree);
     free(taylor_tree);
+    free(little_o);
 
     // -------------------------------------------
 
@@ -43,7 +53,7 @@ int RunDifferentiatorAnalysis(const char* expr_filename, const char* tex_filenam
     TexDumpSection(
         tex_filename, "Differentiating analysis", 
         "Obviously, the first derivative of the given expression:",
-        "f'(x)", &diff_tree
+        "f'(x)", &diff_tree, ""
     );
 
     SimplifyTree(&diff_tree);
@@ -51,7 +61,7 @@ int RunDifferentiatorAnalysis(const char* expr_filename, const char* tex_filenam
         tex_filename, 
         "Simplifying", 
         "After basic arithmetic transformations, the derivative:",
-        "f'(x)", &diff_tree
+        "f'(x)", &diff_tree, ""
     );
 
     TexDumpPlot(

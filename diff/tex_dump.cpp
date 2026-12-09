@@ -123,7 +123,7 @@ int TexDumpFinish(const char* tex_filename)
 }
 
 int TexDumpSection(const char* tex_filename, const char* section_name, const char* comment,
-                   const char* function, Tree* tree)
+                   const char* function, Tree* tree, const char* after_words)
 {
     assert(tex_filename);
     assert(section_name);
@@ -145,7 +145,8 @@ int TexDumpSection(const char* tex_filename, const char* section_name, const cha
     fprintf(tex_file, "%s = ", function);
 
     TexDumpNode(tex_file, tree->root);
-
+    fprintf(tex_file, after_words);
+    
     fprintf(tex_file, "\n\\end{dmath*}\n\n");
 
     fclose(tex_file);

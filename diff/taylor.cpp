@@ -3,6 +3,16 @@
 #include "calc.h"
 #include "dsl.h"
 
+char* CreateLittleO(VarIdx diff_var, const double var_values[], int n)
+{
+    assert(var_values);
+
+    char* little_o = (char*)calloc(20, sizeof(char));
+    sprintf(little_o, " + o((%s - %lg)^%d)", VAR_TABLE[diff_var].name, var_values[diff_var], n);
+
+    return little_o;
+}
+
 Node* BuildTaylorTerm(double deriv_val, VarIdx diff_var, const double var_values[],  int k, int k_fact)
 {
     assert(var_values);
