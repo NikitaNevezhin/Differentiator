@@ -18,4 +18,7 @@ int         TexDumpSection              (const char* tex_filename, const char* s
 int         TexDumpPlot                 (const char* tex_filename, const char* title, const char* function, const char* color,
                                          Tree* tree, double x_min, double x_max, double step);
 
+int         TexDumpDoublePlot           (const char* tex_filename, const char* title, const char* function, const char* color,
+                                         Tree* tree_1, Tree* tree_2, double x_min, double x_max, double step);
+
 #endif

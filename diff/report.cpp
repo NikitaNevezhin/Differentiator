@@ -38,11 +38,6 @@ int RunDifferentiatorAnalysis(const char* expr_filename, const char* tex_filenam
         "One can easily verify that",
         "f(x)", taylor_tree, little_o
     );
-    
-
-    TreeDestroy(taylor_tree);
-    free(taylor_tree);
-    free(little_o);
 
     // -------------------------------------------
 
@@ -76,11 +71,20 @@ int RunDifferentiatorAnalysis(const char* expr_filename, const char* tex_filenam
         &diff_tree, -10, 10, 0.1
     );
 
+    TexDumpDoublePlot(
+        tex_filename,
+        "Taylor Series graph", "f(x)", "blue",
+        &test_tree, taylor_tree, -2, 2, 0.1
+    );
+
 
     TexDumpFinish(tex_filename);
 
     TreeDestroy(&test_tree);
     TreeDestroy(&diff_tree);
+    TreeDestroy(taylor_tree);
+    free(taylor_tree);
+    free(little_o);
 
     return 0;
 }

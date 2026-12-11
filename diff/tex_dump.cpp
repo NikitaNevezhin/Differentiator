@@ -217,3 +217,88 @@ int TexDumpPlot(const char* tex_filename, const char* title, const char* functio
 
     return 0;
 }
+
+//TODO:FIX COPYPASTE!!!!
+
+int TexDumpDoublePlot(const char* tex_filename, const char* title, const char* function, const char* color,
+                      Tree* tree_1, Tree* tree_2, double x_min, double x_max, double step)
+{
+    assert(tex_filename);
+    assert(title);
+    assert(function);
+    assert(color);
+    assert(tree_1);
+    assert(tree_2);
+
+    double var_values[TOTAL_VARS] = {};
+
+    FILE* tex_file = fopen(tex_filename, "a");
+
+    if (tex_file == NULL)
+    {
+        PRINT_RED("Failed to open file in %s\n", __func__);
+        return 1;
+    }
+
+    fprintf(tex_file, "\\subsection*{%s}\n", title);
+    fprintf(
+        tex_file, 
+        "\\begin{center}\n"
+        "\\begin{tikzpicture}\n"
+        "\\begin{axis}[\n"
+        "    width=14cm, height=8cm,\n"
+        "    axis lines = middle,\n"
+        "    xlabel = {$x$}, ylabel = {$y$},\n"
+        "    grid = major,\n"
+        "    legend pos = north west\n"
+        "]\n"
+    );
+
+    // drawing f(x)
+    fprintf(tex_file, "\\addplot[color=%s, thick, smooth] coordinates {\n", color);
+
+    var_values[VAR_X] = x_min;
+    while (var_values[VAR_X] <= x_max)
+    {
+        double f = CalcTree(tree_1->root, var_values);
+        
+        if (isfinite(f) && fabs(f) < 100)
+            fprintf(tex_file, "    (%.4f, %.4f)\n", var_values[VAR_X], f);
+
+        else
+            fprintf(tex_file, "    (%.4f, nan)\n", var_values[VAR_X]);
+
+        var_values[VAR_X] += step;
+    }
+
+    fprintf(tex_file, "};\n\\addlegendentry{$%s$}\n", function);
+
+    fprintf(tex_file, "\\addplot[color=%s, thick, smooth] coordinates {\n", "orange"); //FIXME: color hardcode
+
+    var_values[VAR_X] = x_min;
+    while (var_values[VAR_X] <= x_max)
+    {
+        double f = CalcTree(tree_2->root, var_values);
+        
+        if (isfinite(f) && fabs(f) < 100)
+            fprintf(tex_file, "    (%.4f, %.4f)\n", var_values[VAR_X], f);
+
+        else
+            fprintf(tex_file, "    (%.4f, nan)\n", var_values[VAR_X]);
+
+        var_values[VAR_X] += step;
+    }
+
+    fprintf(tex_file, "};\n\\addlegendentry{$%s$}\n", "Taylor");
+
+    fprintf(
+        tex_file, 
+        "\\end{axis}\n"
+        "\\end{tikzpicture}\n"
+        "\\end{center}\n\n"
+    );
+
+    fclose(tex_file);
+
+    return 0;
+}

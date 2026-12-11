@@ -204,6 +204,17 @@ static bool CollapseNeutralTriangle(Node* node)
                 return true;
             }
 
+            if (_RIGHT_0) //FIXME: Check for problems, have not been debugged properly
+            {
+                NodeDestroy(node->left);
+                NodeDestroy(node->right);
+                node->node_type = NUM;
+                node->val.num_val = 1;
+                node->left = NULL;
+                node->right = NULL;
+                return true;
+            }
+
             break;
         }
 
