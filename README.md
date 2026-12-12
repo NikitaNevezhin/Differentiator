@@ -1,6 +1,6 @@
 # Differentiator
 
-Elementary functions differentiation and Taylor series analysis engine written in C. This differentiator parses mathematical expressions from .txt file into an Abstract Syntax Tree (AST), calculates symbolic derivatives, simplifies algebraic expressions, builds Taylor polynomials around a given point and generates a detailed PDF report with plots.
+Elementary functions differentiation and Taylor series analysis engine written in C. This differentiator parses mathematical expressions from .txt file into an Abstract Syntax Tree (AST), calculates derivatives, simplifies algebraic expressions, builds Taylor polynomials around a given point and generates a detailed PDF report with plots.
 
 ## Content
 
