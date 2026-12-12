@@ -17,7 +17,7 @@ Elementary functions differentiation and Taylor series analysis engine written i
 
 - **Expression Parsing:** Recursive descent parser converts text from file into an AST.
 - **Differentiation:** Supports arithmetic operations (`+`, `-`, `*`, `/`, `^`) and elementary functions (`sin`, `cos`, `ln`, `exp`, etc.).
-- **Tree Simplifyier:** Constant folding and neutral elements elimanations (x ⋅ 0 = 0, x ⋅ 1 = x, x + 0 = x, x¹ = x, x⁰ = 1).
+- **Tree Simplifier:** Constant folding and neutral elements elimanations (x ⋅ 0 = 0, x ⋅ 1 = x, x + 0 = x, x¹ = x, x⁰ = 1).
 - **Taylor Series:** Computes the n-th degree Taylor polynomial around point x₀, which is given by user.
 - **Reporting & Visualization:**
   - Generates a LaTeX report (`dump/tex_dump.tex`) with step-by-step analysis and `pgfplots` graphs for f(x), f'(x), and the Taylor approximation.
