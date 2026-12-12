@@ -82,8 +82,7 @@ For f(x) = cos(exp(x²)) · (x² + 2x + 3) evaluated around x₀ = 1 (`make run 
 - **Simplified Derivative:**
   f'(x) = (-sin(exp(x²)) · 2x · exp(x²)) · (x² + 2x + 3) + cos(exp(x²)) · (2x + 2)
 - **Taylor Series Expansion:**
-  f(x) = (-5.4704) + (-17.0464)(x - 1) + 50.8984(x - 1)² + 324.463(x - 1)³ + 728.989(x - 1)⁴ + 525.867(x - 1)⁵
-  + o((x - 1)⁵)
+  f(x) = (-5.4704) + (-17.0464)(x - 1) + 50.8984(x - 1)² + 324.463(x - 1)³ + 728.989(x - 1)⁴ + 525.867(x - 1)⁵ + o((x - 1)⁵)
 
 ## Maintainer
 
