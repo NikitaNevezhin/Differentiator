@@ -1,12 +1,12 @@
-# Symbolic Differentiator
+# Differentiator
 
-A symbolic differentiation and Taylor series expansion engine written in C/C++. It parses mathematical expressions into an Abstract Syntax Tree (AST), computes symbolic derivatives, simplifies algebraic expressions, builds Taylor polynomials around a given point, and generates a detailed LaTeX/PDF report with plots.
+A symbolic differentiation and Taylor series expansion engine written in C/C++. This differentiator parses mathematical expressions from .txt file into an Abstract Syntax Tree (AST), calculates symbolic derivatives, simplifies algebraic expressions, builds Taylor polynomials around a given point and generates a detailed PDF report with plots.
 
-## Table of Contents
+## Content
 
 - [Features](#features)
 - [Project Structure](#project-structure)
-- [Prerequisites](#prerequisites)
+- [Requirements](#requirements)
 - [Install](#install)
 - [Usage](#usage)
 - [Example](#example)
@@ -15,29 +15,29 @@ A symbolic differentiation and Taylor series expansion engine written in C/C++. 
 
 ## Features
 
-- **Expression Parsing:** Recursive descent parser converting text input into an AST.
-- **Symbolic Differentiation:** Supports arithmetic operations (`+`, `-`, `*`, `/`, `^`) and elementary functions (`sin`, `cos`, `ln`, `exp`, etc.).
-- **Tree Simplification:** Constant folding and algebraic identity reductions (x ⋅ 0 = 0, x ⋅ 1 = x, x + 0 = x, x¹ = x, x⁰ = 1).
-- **Taylor Series Expansion:** Computes the n-th degree Taylor polynomial around an arbitrary point x₀ passed via CLI arguments.
-- **Automated Reporting & Visualization:**
+- **Expression Parsing:** Recursive descent parser converts text from file into an AST.
+- **Differentiation:** Supports arithmetic operations (`+`, `-`, `*`, `/`, `^`) and elementary functions (`sin`, `cos`, `ln`, `exp`, etc.).
+- **Tree Simplifyier:** Constant folding and neutral elements elimanations (x ⋅ 0 = 0, x ⋅ 1 = x, x + 0 = x, x¹ = x, x⁰ = 1).
+- **Taylor Series ** Computes the n-th degree Taylor polynomial around point x₀, which is given by user.
+- **Reporting & Visualization:**
   - Generates a LaTeX report (`dump/tex_dump.tex`) with step-by-step analysis and `pgfplots` graphs for f(x), f'(x), and the Taylor approximation.
-  - Exports AST dumps via Graphviz (`dump/tree_dump.html`).
+  - AST dumps via Graphviz (useful for debug) (`dump/tree_dump.html`).
 
 ## Project Structure
 
 ```text
 ├── main.cpp              # Entry point and CLI argument parsing
 ├── Makefile              # Build and run automation
-├── common/               # Operation tables (evaluation, differentiation, TeX formatting)
+├── common/               # Operation tables (calculation, differentiation, PDF creating)
 ├── data/
 │   └── math_expr.txt     # Input mathematical expression
-├── diff/                 # Core engine: lexer, parser, differentiator, simplifier, Taylor, report
-├── dump/                 # Generated outputs (tex_dump.tex, tex_dump.pdf, tree_dump.html)
-├── tree/                 # AST data structures and Graphviz dump utilities
+├── diff/                 # Core engine: lexer, parser, calculator, differentiator, simplifier, Taylor, report
+├── dump/                 # Outputs (including debug logs) (tex_dump.tex, tex_dump.pdf, tree_dump.html)
+├── tree/                 # AST structure and Graphviz tree dump utilities
 └── utils/                # File, string, hash, and floating-point helpers
 ```
 
-## Prerequisites
+## Requirements
 
 - `g++` (C++17 or newer)
 - `make`
@@ -66,18 +66,13 @@ make
    make run
    ```
 
-3. Specify a custom expansion point $x_0$:
+3. Specify a value for point $x_0$:
    ```bash
    make run X0=1.5
    ```
    Or run the binary directly:
    ```bash
    ./build/main.exe 1.5
-   ```
-
-4. Compile the PDF report (if not already triggered by `make run`):
-   ```bash
-   pdflatex -output-directory=dump dump/tex_dump.tex
    ```
 
 ## Example
