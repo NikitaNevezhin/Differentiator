@@ -39,7 +39,7 @@ Elementary functions differentiation and Taylor series analysis engine written i
 
 ## Requirements
 
-- `g++` (C++17 or newer)
+- `g++` 
 - `make`
 - `pdflatex` with `pgfplots` (for compiling the PDF report)
 - `graphviz` (`dot`) — optional, for AST visualization
