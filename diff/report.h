@@ -2,6 +2,6 @@
 
 #define REPORT_H
 
-int         RunDifferentiatorAnalysis   (const char* expr_filename, const char* tex_filename);
+int         RunDifferentiatorAnalysis   (const char* expr_filename, const char* tex_filename, double taylor_x0);
 
 #endif

@@ -289,7 +289,7 @@ int TexDumpDoublePlot(const char* tex_filename, const char* title, const char* f
         var_values[VAR_X] += step;
     }
 
-    fprintf(tex_file, "};\n\\addlegendentry{$%s$}\n", "Taylor");
+    fprintf(tex_file, "};\n\\addlegendentry{$%s$}\n", "\\text{Taylor}");
 
     fprintf(
         tex_file, 

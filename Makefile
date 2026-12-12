@@ -24,6 +24,8 @@ OBJECTS = $(addprefix build/, $(SOURCES:.cpp=.o))  # literally - split SOURCES i
 
 DEPENDENCIES = $(OBJECTS:.o=.d)
 
+X0 ?= 0 # default value for Taylor Series approximation
+
 all: build/main.exe
 
 build/main.exe: $(OBJECTS) # @ is the name of the target
@@ -38,7 +40,7 @@ build/%.o: %.cpp  # % stands for pattern, -c - stop before linker
 # inserts all of the text from DEPENDENCIES files
 
 run:
-	./build/main.exe
+	./build/main.exe $(X0)
 
 clean:
 	@rm -rf $(OBJECTS) build/main.exe

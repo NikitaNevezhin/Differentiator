@@ -7,10 +7,13 @@
 #include "taylor.h"
 
 
-int RunDifferentiatorAnalysis(const char* expr_filename, const char* tex_filename)
+int RunDifferentiatorAnalysis(const char* expr_filename, const char* tex_filename, double taylor_x0)
 {
     assert(expr_filename);
     assert(tex_filename);
+
+    double x_min = taylor_x0 - 3;
+    double x_max = taylor_x0 + 3;
 
     TexDumpStart(tex_filename);
 
@@ -26,7 +29,7 @@ int RunDifferentiatorAnalysis(const char* expr_filename, const char* tex_filenam
     // ------------ TAYLOR TESTING ---------------
 
     double var_values[3] = {};
-    var_values[VAR_X] = 1;
+    var_values[VAR_X] = taylor_x0;
 
     Tree* taylor_tree = BuildTaylorSeries(test_tree.root, VAR_X, var_values, 5);
     SimplifyTree(taylor_tree);
@@ -62,19 +65,19 @@ int RunDifferentiatorAnalysis(const char* expr_filename, const char* tex_filenam
     TexDumpPlot(
         tex_filename, 
         "Original function graph", "f(x)", "blue",
-        &test_tree, -10, 10, 0.1
+        &test_tree, x_min, x_max, 0.1
     );
 
     TexDumpPlot(
         tex_filename, 
         "Derivative graph", "f'(x)", "red",
-        &diff_tree, -10, 10, 0.1
+        &diff_tree, x_min, x_max, 0.1
     );
 
     TexDumpDoublePlot(
         tex_filename,
         "Taylor Series graph", "f(x)", "blue",
-        &test_tree, taylor_tree, -2, 2, 0.1
+        &test_tree, taylor_tree, x_min, x_max, 0.1
     );
 
 
