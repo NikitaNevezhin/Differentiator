@@ -1,6 +1,6 @@
 # Differentiator
 
-A symbolic differentiation and Taylor series expansion engine written in C/C++. This differentiator parses mathematical expressions from .txt file into an Abstract Syntax Tree (AST), calculates symbolic derivatives, simplifies algebraic expressions, builds Taylor polynomials around a given point and generates a detailed PDF report with plots.
+Elementary functions differentiation and Taylor series analysis engine written in C. This differentiator parses mathematical expressions from .txt file into an Abstract Syntax Tree (AST), calculates symbolic derivatives, simplifies algebraic expressions, builds Taylor polynomials around a given point and generates a detailed PDF report with plots.
 
 ## Content
 
@@ -18,7 +18,7 @@ A symbolic differentiation and Taylor series expansion engine written in C/C++. 
 - **Expression Parsing:** Recursive descent parser converts text from file into an AST.
 - **Differentiation:** Supports arithmetic operations (`+`, `-`, `*`, `/`, `^`) and elementary functions (`sin`, `cos`, `ln`, `exp`, etc.).
 - **Tree Simplifyier:** Constant folding and neutral elements elimanations (x ⋅ 0 = 0, x ⋅ 1 = x, x + 0 = x, x¹ = x, x⁰ = 1).
-- **Taylor Series ** Computes the n-th degree Taylor polynomial around point x₀, which is given by user.
+- **Taylor Series:** Computes the n-th degree Taylor polynomial around point x₀, which is given by user.
 - **Reporting & Visualization:**
   - Generates a LaTeX report (`dump/tex_dump.tex`) with step-by-step analysis and `pgfplots` graphs for f(x), f'(x), and the Taylor approximation.
   - AST dumps via Graphviz (useful for debug) (`dump/tree_dump.html`).
@@ -89,4 +89,4 @@ For $f(x) = \sin(x)$ with `make run X0=1`:
 
 ## License
 
-MIT © 2026 Nevezhin Labs
+DREC MIPT © 2026 Nevezhin Labs
