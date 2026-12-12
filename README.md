@@ -75,13 +75,14 @@ make
    ./build/main.exe 1.5
    ```
 
-## Example
+## Example & Report Preview
 
-For $f(x) = \sin(x)$ with `make run X0=1`:
+For f(x) = cos(exp(x²)) · (x² + 2x + 3) evaluated around x₀ = 1 (`make run X0=1`):
 
-- **First derivative:** $f'(x) = \cos(x)$
-- **Taylor series around $x_0 = 1$:**
-  $$f(x) = 0.841471 + 0.540302 \cdot (x - 1) + (-0.420735) \cdot (x - 1)^2 + (-0.0900504) \cdot (x - 1)^3 + 0.0350613 \cdot (x - 1)^4 + 0.00450252 \cdot (x - 1)^5 + o((x - 1)^5)$$
+- **Simplified Derivative:**
+  f'(x) = (-sin(exp(x²)) · 2x · exp(x²)) · (x² + 2x + 3) + cos(exp(x²)) · (2x + 2)
+- **Taylor Series Expansion:**
+  f(x) = (-5.4704) + (-17.0464)(x - 1) + 50.8984(x - 1)² + 324.463(x - 1)³ + 728.989(x - 1)⁴ + 525.867(x - 1)⁵ + o((x - 1)⁵)
 
 ## Maintainer
 
