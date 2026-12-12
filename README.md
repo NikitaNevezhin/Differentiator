@@ -84,6 +84,12 @@ For f(x) = cos(exp(x²)) · (x² + 2x + 3) evaluated around x₀ = 1 (`make run 
 - **Taylor Series Expansion:**
   f(x) = (-5.4704) + (-17.0464)(x - 1) + 50.8984(x - 1)² + 324.463(x - 1)³ + 728.989(x - 1)⁴ + 525.867(x - 1)⁵ + o((x - 1)⁵)
 
+### Generated PDF Pages
+
+| Symbolic Analysis & Taylor Series | Function & Derivative Plots | Taylor Approximation Plot |
+| :---: | :---: | :---: |
+| <img src="readme_png/readme_png-1.png" width="280" alt="Symbolic Analysis"> | <img src="readme_png/readme_png-2.png" width="280" alt="Function and Derivative Graphs"> | <img src="readme_png/readme_png-3.png" width="280" alt="Taylor Series Graph"> |
+
 ## Maintainer
 
 [@your-github-handle](https://github.com)
