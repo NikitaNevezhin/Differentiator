@@ -92,7 +92,7 @@ For f(x) = cos(exp(x²)) · (x² + 2x + 3) evaluated around x₀ = 1 (`make run 
 
 ## Maintainer
 
-[@your-github-handle](https://github.com)
+[@NikitaNevezhin](https://github.com/NikitaNevezhin)
 
 ## License
 
